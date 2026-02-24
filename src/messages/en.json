@@ -1,0 +1,78 @@
+{
+  "Navbar": {
+    "discover": "Discover",
+    "subscriptions": "Subscriptions",
+    "upload": "Upload",
+    "searchPlaceholder": "Search podcasts...",
+    "search": "Search",
+    "login": "Login",
+    "logout": "Logout",
+    "signup": "Sign Up"
+  },
+  "nav": {
+    "home": "Home",
+    "discover": "Discover",
+    "subscriptions": "Subscriptions",
+    "upload": "Upload",
+    "profile": "Profile",
+    "login": "Login",
+    "logout": "Logout",
+    "signUp": "Sign Up"
+  },
+  "home": {
+    "title": "Discover Podcasts",
+    "subtitle": "Listen to the latest podcasts from creators around the world.",
+    "search": "Search podcasts...",
+    "uploadPodcast": "Upload Podcast"
+  },
+  "profile": {
+    "title": "Profile Settings",
+    "subtitle": "Manage your account information",
+    "email": "Email",
+    "emailDisabled": "Email cannot be changed",
+    "name": "Display Name",
+    "namePlaceholder": "Enter your display name",
+    "accountId": "Account ID",
+    "save": "Save Changes",
+    "signOut": "Sign Out",
+    "success": "Profile updated successfully!"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signInDesc": "Enter your email and password to access your account",
+    "signUp": "Sign Up",
+    "signUpDesc": "Create your account to get started",
+    "email": "Email",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "passwordMinLength": "At least 8 characters",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "githubSignIn": "Sign in with GitHub",
+    "githubSignUp": "Sign up with GitHub",
+    "githubSignInFailed": "GitHub sign in failed",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "orContinueWith": "Or continue with",
+    "signingIn": "Signing in...",
+    "creatingAccount": "Creating account...",
+    "createAccount": "Create Account",
+    "passwordMismatch": "Passwords do not match",
+    "passwordTooShort": "Password must be at least 8 characters",
+    "loginFailed": "Login failed",
+    "registrationFailed": "Registration failed",
+    "error": "An error occurred"
+  },
+  "upload": {
+    "title": "Upload Podcast",
+    "subtitle": "Share your audio content with the world. Fill in the details below.",
+    "podcastTitle": "Podcast Title",
+    "description": "Description",
+    "audioFile": "Audio File",
+    "coverImage": "Cover Image",
+    "selectFile": "Select file",
+    "upload": "Upload"
+  }
+}

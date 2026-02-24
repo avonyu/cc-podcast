@@ -1,0 +1,78 @@
+{
+  "Navbar": {
+    "discover": "发现",
+    "subscriptions": "订阅",
+    "upload": "上传",
+    "searchPlaceholder": "搜索播客...",
+    "search": "搜索",
+    "login": "登录",
+    "logout": "退出登录",
+    "signup": "注册"
+  },
+  "nav": {
+    "home": "首页",
+    "discover": "发现",
+    "subscriptions": "订阅",
+    "upload": "上传",
+    "profile": "个人资料",
+    "login": "登录",
+    "logout": "退出登录",
+    "signUp": "注册"
+  },
+  "home": {
+    "title": "发现播客",
+    "subtitle": "聆听来自世界各地创作者的最新播客。",
+    "search": "搜索播客...",
+    "uploadPodcast": "上传播客"
+  },
+  "profile": {
+    "title": "个人设置",
+    "subtitle": "管理您的账户信息",
+    "email": "邮箱",
+    "emailDisabled": "邮箱无法修改",
+    "name": "显示名称",
+    "namePlaceholder": "输入您的显示名称",
+    "accountId": "账户 ID",
+    "save": "保存更改",
+    "signOut": "退出登录",
+    "success": "个人资料更新成功！"
+  },
+  "auth": {
+    "signIn": "登录",
+    "signInDesc": "输入您的邮箱和密码以访问您的账户",
+    "signUp": "注册",
+    "signUpDesc": "创建您的账户以开始使用",
+    "email": "邮箱",
+    "password": "密码",
+    "passwordPlaceholder": "输入您的密码",
+    "passwordMinLength": "至少8个字符",
+    "confirmPassword": "确认密码",
+    "confirmPasswordPlaceholder": "再次输入您的密码",
+    "name": "姓名",
+    "namePlaceholder": "您的姓名",
+    "githubSignIn": "使用 GitHub 登录",
+    "githubSignUp": "使用 GitHub 注册",
+    "githubSignInFailed": "GitHub 登录失败",
+    "noAccount": "还没有账户？",
+    "hasAccount": "已有账户？",
+    "orContinueWith": "或者使用以下方式继续",
+    "signingIn": "正在登录...",
+    "creatingAccount": "正在创建账户...",
+    "createAccount": "创建账户",
+    "passwordMismatch": "两次输入的密码不一致",
+    "passwordTooShort": "密码长度至少为8个字符",
+    "loginFailed": "登录失败",
+    "registrationFailed": "注册失败",
+    "error": "发生错误"
+  },
+  "upload": {
+    "title": "上传播客",
+    "subtitle": "与世界分享您的音频内容。请填写以下详细信息。",
+    "podcastTitle": "播客标题",
+    "description": "描述",
+    "audioFile": "音频文件",
+    "coverImage": "封面图片",
+    "selectFile": "选择文件",
+    "upload": "上传"
+  }
+}
