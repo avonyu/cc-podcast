@@ -4,12 +4,12 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Volume1 } from "lucide-react";
-import { useAppStore } from "@/lib/store";
+import { usePodcastStore } from "@/stores";
 
 export default function AudioPlayer() {
-  const currentPodcast = useAppStore((state) => state.currentPodcast);
-  const isPlaying = useAppStore((state) => state.isPlaying);
-  const setIsPlaying = useAppStore((state) => state.setIsPlaying);
+  const currentPodcast = usePodcastStore((state) => state.currentPodcast);
+  const isPlaying = usePodcastStore((state) => state.isPlaying);
+  const setIsPlaying = usePodcastStore((state) => state.setIsPlaying);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);

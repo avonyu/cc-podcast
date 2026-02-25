@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Play, Pause, ArrowLeft, Calendar, User, Share2, Heart, MoreHorizontal } from "lucide-react";
-import { useAppStore } from "@/lib/store";
+import { usePodcastStore } from "@/stores";
 import { formatDistanceToNow } from "date-fns";
 import type { Podcast } from "./page";
 
@@ -17,7 +17,7 @@ interface PodcastDetailClientProps {
 
 export default function PodcastDetailClient({ podcast, relatedPodcasts }: PodcastDetailClientProps) {
   const router = useRouter();
-  const { currentPodcast, isPlaying, setCurrentPodcast, setIsPlaying } = useAppStore();
+  const { currentPodcast, isPlaying, setCurrentPodcast, setIsPlaying } = usePodcastStore();
 
   const handlePlay = () => {
     setCurrentPodcast(podcast);

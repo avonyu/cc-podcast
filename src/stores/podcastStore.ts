@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-interface Podcast {
+export interface Podcast {
   id: string;
   title: string;
   description: string | null;
@@ -12,56 +12,45 @@ interface Podcast {
   publishedAt: string;
 }
 
-interface AppState {
-  // 用户认证状态
-  user: { id: string; email: string; name?: string; image?: string } | null;
-  setUser: (user: AppState['user']) => void;
-  // 播客列表
+interface PodcastState {
   podcasts: Podcast[];
+  currentPodcast: Podcast | null;
+  isPlaying: boolean;
   setPodcasts: (podcasts: Podcast[]) => void;
   addPodcast: (podcast: Podcast) => void;
-  // 当前播放的播客
-  currentPodcast: Podcast | null;
   setCurrentPodcast: (podcast: Podcast | null) => void;
-  // 播放状态
-  isPlaying: boolean;
   setIsPlaying: (playing: boolean) => void;
-  // 搜索查询
-  searchQuery: string;
-  setSearchQuery: (query: string) => void;
-  // 清空状态（用于登出）
-  clearStore: () => void;
+  clearPodcastState: () => void;
+  _hasHydrated: boolean;
+  setHasHydrated: (state: boolean) => void;
 }
 
-export const useAppStore = create<AppState>()(
+export const usePodcastStore = create<PodcastState>()(
   persist(
     (set) => ({
-      user: null,
-      setUser: (user) => set({ user }),
       podcasts: [],
+      currentPodcast: null,
+      isPlaying: false,
       setPodcasts: (podcasts) => set({ podcasts }),
       addPodcast: (podcast) => set((state) => ({ podcasts: [podcast, ...state.podcasts] })),
-      currentPodcast: null,
       setCurrentPodcast: (podcast) => set({ currentPodcast: podcast }),
-      isPlaying: false,
       setIsPlaying: (playing) => set({ isPlaying: playing }),
-      searchQuery: '',
-      setSearchQuery: (query) => set({ searchQuery: query }),
-      clearStore: () => set({
-        user: null,
+      clearPodcastState: () => set({
         podcasts: [],
         currentPodcast: null,
         isPlaying: false,
-        searchQuery: '',
       }),
+      _hasHydrated: false,
+      setHasHydrated: (state) => set({ _hasHydrated: state }),
     }),
     {
       name: 'podcast-platform-storage',
-      // 仅持久化部分状态
       partialize: (state) => ({
-        user: state.user,
         podcasts: state.podcasts,
       }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

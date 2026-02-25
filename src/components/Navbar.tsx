@@ -16,7 +16,7 @@ import {
   Radio,
   Globe,
 } from "lucide-react";
-import { useAppStore } from "@/lib/store";
+import { useAuthStore } from "@/stores";
 import { useSession, signOut as signOutAction } from "@/lib/auth-client";
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
@@ -25,7 +25,7 @@ export default function Navbar() {
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("Navbar");
-  const clearStore = useAppStore((state) => state.clearStore);
+  const clearStore = useAuthStore((state) => state.clearAuth);
   const { data: session } = useSession();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);

@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, User, Save, LogOut } from "lucide-react";
-import { useAppStore } from "@/lib/store";
+import { useAuthStore, usePodcastStore } from "@/stores";
 import { authClient, signOut } from "@/lib/auth-client";
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { user, setUser } = useAppStore();
+  const { user, setUser } = useAuthStore();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [name, setName] = useState("");
@@ -76,7 +76,8 @@ export default function ProfilePage() {
 
   const handleSignOut = async () => {
     await signOut();
-    useAppStore.getState().clearStore();
+    useAuthStore.getState().clearAuth();
+    usePodcastStore.getState().clearPodcastState();
     router.push("/");
   };
 

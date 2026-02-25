@@ -1,18 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Upload, X, Loader2 } from "lucide-react";
-import { useAppStore } from "@/lib/store";
+import { authClient } from "@/lib/auth-client";
+import { uploadAudio, uploadCoverImage } from "@/lib/blob";
 
 export default function UploadPageClient() {
   const router = useRouter();
-  const { user, addPodcast } = useAppStore();
   const [loading, setLoading] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [currentUser, setCurrentUser] = useState<{ id: string } | null>(null);
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [coverImage, setCoverImage] = useState<File | null>(null);
 
@@ -21,10 +23,33 @@ export default function UploadPageClient() {
     description: "",
   });
 
-  // 如果用户未登录，重定向到登录页面
-  if (!user) {
-    router.push("/auth/login");
-    return null;
+  // 确保组件在客户端挂载后再检查用户状态
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // 使用 authClient.getSession() 验证 session
+  useEffect(() => {
+    const checkSession = async () => {
+      const { data: session } = await authClient.getSession();
+      if (!session?.user) {
+        router.push("/auth/login");
+      } else {
+        setCurrentUser({ id: session.user.id });
+      }
+    };
+    if (mounted) {
+      checkSession();
+    }
+  }, [mounted, router]);
+
+  // 如果未挂载或未登录，显示加载状态
+  if (!mounted || !currentUser) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -36,21 +61,34 @@ export default function UploadPageClient() {
 
     setLoading(true);
     try {
-      // 在实际应用中，这里会上传文件到云存储
-      // 然后调用 API 创建播客条目
-      await new Promise(resolve => setTimeout(resolve, 2000)); // 模拟上传延迟
+      // Step 1: Upload audio file to Vercel Blob
+      const audioUrl = await uploadAudio(audioFile);
 
-      const newPodcast = {
-        id: Date.now().toString(),
-        title: formData.title,
-        description: formData.description,
-        audioUrl: URL.createObjectURL(audioFile), // 临时本地 URL
-        coverImage: coverImage ? URL.createObjectURL(coverImage) : undefined,
-        authorId: user.id,
-        publishedAt: new Date().toISOString(),
-      };
+      // Step 2: Upload cover image (if exists) to Vercel Blob
+      let coverImageUrl: string | undefined;
+      if (coverImage) {
+        coverImageUrl = await uploadCoverImage(coverImage);
+      }
 
-      addPodcast(newPodcast);
+      // Step 3: Call API to create podcast in database
+      const response = await fetch("/api/podcasts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: formData.title,
+          description: formData.description,
+          audioUrl,
+          coverImage: coverImageUrl,
+          authorId: currentUser!.id,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create podcast");
+      }
+
       alert("Podcast uploaded successfully!");
       router.push("/");
     } catch (error) {

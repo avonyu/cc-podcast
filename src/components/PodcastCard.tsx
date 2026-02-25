@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useAppStore } from "@/lib/store";
+import { usePodcastStore } from "@/stores";
 import { formatDistanceToNow } from "date-fns";
 
 interface PodcastCardProps {
@@ -31,8 +31,8 @@ interface PodcastCardProps {
 const defaultCoverImage = "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&h=400&fit=crop";
 
 function PodcastCardComponent({ podcast }: PodcastCardProps) {
-  const setCurrentPodcast = useAppStore((state) => state.setCurrentPodcast);
-  const setIsPlaying = useAppStore((state) => state.setIsPlaying);
+  const setCurrentPodcast = usePodcastStore((state) => state.setCurrentPodcast);
+  const setIsPlaying = usePodcastStore((state) => state.setIsPlaying);
 
   const handlePlay = () => {
     setCurrentPodcast(podcast);
