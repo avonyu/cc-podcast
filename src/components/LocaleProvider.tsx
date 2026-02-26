@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import en from "@/messages/en.json";
-import zh from "@/messages/zh.json";
+import en from "../../messages/en.json";
+import zh from "../../messages/zh.json";
 
 type Locale = "en" | "zh";
 

@@ -1,4 +1,6 @@
+import { use } from "react";
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import UploadPageClient from "./UploadPageClient";
 
 export const metadata: Metadata = {
@@ -6,6 +8,13 @@ export const metadata: Metadata = {
   description: "Share your audio content with the world.",
 };
 
-export default function UploadPage() {
+type Props = {
+  params: Promise<{ locale: string }>;
+};
+
+export default function UploadPage({ params }: Props) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+
   return <UploadPageClient />;
 }

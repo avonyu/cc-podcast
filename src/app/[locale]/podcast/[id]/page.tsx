@@ -1,5 +1,7 @@
+import { use } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import PodcastDetailClient from "./PodcastDetailClient";
 
 export interface Podcast {
@@ -77,7 +79,7 @@ async function getPodcast(id: string): Promise<Podcast | null> {
 }
 
 type Props = {
-  params: Promise<{ id: string }>;
+  params: Promise<{ locale: string; id: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -102,7 +104,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PodcastDetailPage({ params }: Props) {
-  const { id } = await params;
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+
   const podcast = await getPodcast(id);
 
   if (!podcast) {

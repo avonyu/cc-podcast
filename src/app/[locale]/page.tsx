@@ -1,15 +1,22 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import PodcastGrid from "@/components/PodcastGrid";
 import SearchBar from "@/components/SearchBar";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 
 export default function Home({
+  params,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams?: Promise<{ page?: string; search?: string }>;
 }) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+
   const t = useTranslations("home");
   const year = 2026;
 
